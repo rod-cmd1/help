@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سفير الوعي والدمج | تقديم: طليعة الستون الكشفية</title>
+
+  <!-- خطوط عربية عصرية واضحة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Tajawal', 'sans-serif'],
+            display: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            brandTeal: {
+              900: '#042f2e',
+              800: '#115e59',
+              700: '#0f766e',
+              600: '#0d9488',
+              500: '#14b8a6',
+              100: '#ccfbf1',
+              50: '#f0fdfa',
+            },
+            brandAmber: {
+              600: '#d97706',
+              500: '#f59e0b',
+              400: '#fbbf24',
+              100: '#fef3c7',
+            },
+            brandBlue: {
+              700: '#1d4ed8',
+              600: '#2563eb',
+              100: '#dbeafe',
+            },
+            warmCream: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: #fffbeb;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .soft-pattern {
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(13, 148, 136, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(37, 99, 235, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(245, 158, 11, 0.11) 0%, transparent 45%);
+    }
+
+    /* حركات الشخصيات ولغة الإشارة */
+    @keyframes slideInRight {
+      0% { opacity: 0; transform: translateX(32px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes rollWheelchair {
+      0% { transform: translateX(48px); opacity: 0.4; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-14deg); }
+      75% { transform: rotate(12deg); }
+    }
+
+    @keyframes forwardSign {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-10px, 6px) scale(1.04); }
+    }
+
+    @keyframes caneTap {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    @keyframes popScale {
+      0% { opacity: 0; transform: scale(0.93) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(220px) rotate(360deg); opacity: 0; }
+    }
+
+    .anim-scene-enter {
+      animation: slideInRight 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-wheelchair {
+      animation: rollWheelchair 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-wave {
+      transform-origin: 50% 85%;
+      animation: waveHand 1.8s ease-in-out infinite;
+    }
+
+    .anim-forward-sign {
+      animation: forwardSign 1.9s ease-in-out infinite;
+    }
+
+    .anim-cane {
+      transform-origin: 20% 20%;
+      animation: caneTap 1.7s ease-in-out infinite;
+    }
+
+    .anim-pop {
+      animation: popScale 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      animation: confettiFall 2.4s linear infinite;
+    }
+  </style>
+</head>
+<body class="soft-pattern min-h-screen flex flex-col selection:bg-brandTeal-600 selection:text-white">
+
+  <!-- إشعار عائم بديل لـ alert() -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] bg-slate-900 text-white border border-brandTeal-500/40 shadow-2xl rounded-2xl px-4 py-3 text-sm font-bold flex items-center gap-3">
+    <span id="toast-emoji" class="text-xl shrink-0">✨</span>
+    <span id="toast-msg" class="leading-snug"></span>
+  </div>
+
+  <!-- الترويسة: تحمل هوية طليعة الستون الكشفية بشكل أنيق وخفيف -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-amber-200/80 shadow-xs">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- شعار المبادرة وتقديم طليعة الستون الكشفية -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-brandTeal-600 to-brandBlue-600 text-white flex items-center justify-center shadow-md shrink-0">
+          <!-- رمز كشفي مبسط + رمز الدمج -->
+          <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" aria-hidden="true">
+            <path d="M24 4L41 11V24C41 34.5 33.8 41.5 24 44.5C14.2 41.5 7 34.5 7 24V11L24 4Z" stroke="white" stroke-width="2.5" fill="rgba(255,255,255,0.12)"/>
+            <path d="M24 13C26.5 18 29 20.5 29 24C29 26.8 26.8 29 24 29C21.2 29 19 26.8 19 24C19 20.5 21.5 18 24 13Z" fill="#fbbf24"/>
+            <path d="M16 25C14 27 14 31 17 33M32 25C34 27 34 31 31 33" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-display font-black text-base sm:text-lg text-slate-900">سَفِيرُ الوَعيِ وَالدَّمجِ</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold bg-brandTeal-100 text-brandTeal-800">
+              تَقدِيم: طَلِيعَةُ الستون 
+            </span>
+          </div>
+          <p class="text-xs text-slate-600 font-medium">
+            اليَومُ العَالَمِيُّ لِلأَشخَاصِ ذَوِي الإِعَاقَةِ • مَوَاقِفُ حَيَاتِيَّةٌ وَلُغَةُ إِشَارَةٍ
+          </p>
+        </div>
+      </div>
+
+      <!-- أدوات التقدم والنقاط والصوت -->
+      <div class="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-between sm:justify-end">
+        <div class="flex-1 sm:w-44 bg-amber-50 border border-amber-200 rounded-2xl px-3 py-1.5">
+          <div class="flex items-center justify-between text-[11px] font-extrabold text-slate-700 mb-1">
+            <span>المَرحَلَةُ</span>
+            <span id="header-stage-label">البِدَايَة</span>
+          </div>
+          <div class="w-full h-2 bg-amber-200/70 rounded-full overflow-hidden">
+            <div id="header-progress-bar" class="h-full bg-gradient-to-l from-brandTeal-600 to-brandBlue-600 rounded-full transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 bg-brandAmber-100 border border-brandAmber-400/40 rounded-2xl px-3 py-2 text-xs sm:text-sm font-black text-slate-900">
+          <span>⭐</span>
+          <span id="header-score">0</span>
+          <span class="text-xs font-bold text-slate-600">نقطة</span>
+        </div>
+
+        <button id="sound-btn" onclick="toggleAudio()" class="p-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition active:scale-95" title="تبديل الصوت" aria-label="تبديل الصوت">
+          <span id="sound-icon" class="text-base">🔊</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== شاشة الترحيب والبداية ==================== -->
+    <section id="screen-welcome" class="anim-pop space-y-6">
+      <div class="relative overflow-hidden rounded-3xl bg-white border-2 border-amber-200/80 shadow-xl p-6 sm:p-10">
+        <!-- لمسة ديكورية -->
+        <div class="absolute -top-16 -left-16 w-56 h-56 rounded-full bg-brandTeal-500/10 pointer-events-none"></div>
+        <div class="absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-brandAmber-500/15 pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brandBlue-100 text-brandBlue-700 text-xs sm:text-sm font-extrabold">
+              <span>⚜️</span>
+              <span>مُبَادَرَةُ طَلِيعَةِ الستون لِليَومِ العَالَمِيِّ لِلإِعَاقَة</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-black text-slate-900 leading-tight">
+              تَعَلَّم، تَفَاعَل، وَكُن
+              <span class="text-brandTeal-600">سَفِيرًا لِلوَعيِ وَلُغَةِ الإِشَارَةِ!</span>
+            </h1>
+
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              رِحلَةٌ تَفَاعُلِيَّةٌ مُمْتِعَةٌ مَكَوَّنَةٌ مِن <strong>٨ مَرَاحِلَ مُتَنَوِّعَةٍ</strong> تَأخُذُكَ فِي مَوَاقِفَ حَيَاتِيَّةٍ يَومِيَّةٍ مَعَ أَصدِقَائِنَا (سَامِي بِالكُرسِيِّ المُتَحَرِّكِ، نُورَةُ بِالعَصَا البَيضَاءِ، وَطَارِقُ ضَعِيفُ السَّمعِ)، إِلَى جَانِبِ تَحَدِّيَاتِ <strong>لُغَةِ الإِشَارَةِ</strong> وَلُغزِ <strong>طَرِيقَةِ برَايل</strong>!
+            </p>
+
+            <!-- حقل اختياري لاسم اللاعب للشهادة النهائية -->
+            <div class="pt-1 max-w-md">
+              <label for="player-name-input" class="block text-xs font-extrabold text-slate-700 mb-1.5">
+                اُكتُبِ اسمَكَ لِيَظهَرَ فِي شَهَادَةِ التَّقدِيرِ النِّهَائِيَّةِ (اختِيَارِيٌّ):
+              </label>
+              <input id="player-name-input" type="text" maxlength="36" placeholder="مِثَال:  سَارَة" class="w-full px-4 py-2.5 rounded-2xl bg-amber-50/70 border-2 border-amber-200 focus:border-brandTeal-600 focus:outline-none text-sm font-bold text-slate-900" />
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button onclick="startGame()" class="px-7 py-3.5 rounded-2xl bg-gradient-to-l from-brandTeal-600 to-brandBlue-600 hover:from-brandTeal-700 hover:to-brandBlue-700 text-white font-display font-black text-base sm:text-lg shadow-lg shadow-brandTeal-600/25 transition active:scale-95 flex items-center gap-2.5">
+                <span>🚀</span>
+                <span>ابدَأِ التَّحَدِّيَ الآنَ</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- لوحة شخصيات اللعبة الرمزية (بدون ملامح وجه) -->
+          <div class="lg:col-span-5">
+            <div class="bg-gradient-to-b from-brandTeal-50 to-amber-50 rounded-3xl p-5 border-2 border-brandTeal-500/20 shadow-inner space-y-4">
+              <div class="text-center">
+                <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-white text-brandTeal-800 shadow-xs">
+                  أَبطَالُ المَوَاقِفِ اليَومِيَّةِ
+                </span>
+              </div>
+
+              <!-- رسم SVG حديث لشخصيات رمزية بدون ملامح وجه -->
+              <svg viewBox="0 0 360 190" class="w-full h-auto rounded-2xl bg-white/80 p-2 border border-amber-200/70" aria-label="شخصيات رمزية متنوعة">
+                <!-- خلفية أرضية ناعمة -->
+                <rect x="10" y="155" width="340" height="18" rx="9" fill="#fef3c7"/>
+
+                <!-- شخصية 1: سامي على كرسي متحرك -->
+                <g transform="translate(36, 38)">
+                  <!-- رأس رمزي بدون ملامح -->
+                  <circle cx="42" cy="24" r="14" fill="#1e293b"/>
+                  <path d="M30 18C32 10 52 10 54 18" fill="#0f172a"/>
+                  <!-- جذع بقميص تركواز -->
+                  <path d="M28 42C28 38 54 38 56 44L60 76H32L28 42Z" fill="#0d9488"/>
+                  <!-- ذراع ملوّحة -->
+                  <path d="M55 46L74 34" stroke="#0d9488" stroke-width="8" stroke-linecap="round"/>
+                  <!-- ساقان -->
+                  <path d="M36 76H66L72 102" stroke="#1d4ed8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <!-- الكرسي المتحرك -->
+                  <circle cx="42" cy="96" r="22" fill="none" stroke="#334155" stroke-width="5"/>
+                  <circle cx="42" cy="96" r="8" fill="#f59e0b"/>
+                  <circle cx="72" cy="112" r="7" fill="#334155"/>
+                </g>
+
+                <!-- شخصية 2: نورة بالعصا البيضاء -->
+                <g transform="translate(148, 28)">
+                  <!-- حجاب أنيق بلون أزرق ملكي بدون ملامح -->
+                  <path d="M22 28C22 13 46 13 46 28V48H22V28Z" fill="#2563eb"/>
+                  <circle cx="34" cy="28" r="10" fill="#f8fafc"/>
+                  <!-- رداء طويل -->
+                  <path d="M18 48H50L55 112H13L18 48Z" fill="#0f766e"/>
+                  <!-- العصا البيضاء -->
+                  <line x1="48" y1="68" x2="76" y2="126" stroke="#f8fafc" stroke-width="4.5" stroke-linecap="round"/>
+                  <line x1="48" y1="68" x2="76" y2="126" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+                  <circle cx="76" cy="126" r="3.5" fill="#ef4444"/>
+                </g>
+
+                <!-- شخصية 3: طارق يلوّح بلغة الإشارة -->
+                <g transform="translate(245, 32)">
+                  <circle cx="38" cy="24" r="14" fill="#334155"/>
+                  <!-- سماعة أذن طبية رمزية -->
+                  <circle cx="24" cy="25" r="4" fill="#f59e0b"/>
+                  <path d="M22 42H54L58 92H18L22 42Z" fill="#f59e0b"/>
+                  <rect x="24" y="92" width="11" height="32" rx="5" fill="#1e293b"/>
+                  <rect x="41" y="92" width="11" height="32" rx="5" fill="#1e293b"/>
+                  <!-- يد مرفوعة للإشارة -->
+                  <path d="M20 48L6 30" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>
+                  <circle cx="5" cy="27" r="6" fill="#fde68a"/>
+                </g>
+              </svg>
+
+              <div class="grid grid-cols-3 gap-2 text-center text-xs font-extrabold">
+                <div class="bg-white p-2 rounded-xl border border-amber-100 text-brandTeal-800">♿ الإعاقة الحركية </div>
+                <div class="bg-white p-2 rounded-xl border border-amber-100 text-brandBlue-700"> لُغَةُ الإِشَارَةِ</div>
+                <div class="bg-white p-2 rounded-xl border border-amber-100 text-brandAmber-600">⠿ طَرِيقَةُ برَايل</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== شاشة اللعب والتحديات (٨ مراحل) ==================== -->
+    <section id="screen-game" class="hidden space-y-5">
+      <!-- شريط علوي للمرحلة الحالية -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-amber-200/80 shadow-xs flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="stage-badge-num" class="w-10 h-10 rounded-2xl bg-brandTeal-600 text-white font-display font-black flex items-center justify-center text-base shadow-xs">
+            ١
+          </span>
+          <div>
+            <span id="stage-category-tag" class="text-xs font-extrabold text-brandBlue-600">مَوقِفٌ حَيَاتِيٌّ تَفَاعُلِيٌّ</span>
+            <h2 id="stage-title" class="text-lg sm:text-xl font-black text-slate-900">عُنوَانُ المَرحَلَةِ</h2>
+          </div>
+        </div>
+
+        <!-- نقاط التقدم المصغرة للمراحل الثمان -->
+        <div id="stage-dots-bar" class="flex items-center gap-1.5" aria-label="تقدم المراحل"></div>
+      </div>
+
+      <!-- منطقة المشهد التفاعلي + السؤال -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- اللوحة البصرية التفاعلية (SVG مشهد أو إشارة يد أو خلية برايل) -->
+        <div class="lg:col-span-6 bg-white rounded-3xl p-4 sm:p-6 border-2 border-amber-200/80 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-3">
+            <span id="visual-caption-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-brandTeal-50 text-brandTeal-800 border border-brandTeal-500/20">
+              مَشهَدٌ تَفَاعُلِيٌّ
+            </span>
+            <button id="replay-anim-btn" onclick="replayVisualAnimation()" class="text-xs font-bold text-slate-500 hover:text-brandTeal-700 flex items-center gap-1 transition">
+              <span>🔄</span>
+              <span>إِعَادَةُ الحَرَكَةِ</span>
+            </button>
+          </div>
+
+          <div id="visual-stage-container" class="flex-1 flex items-center justify-center min-h-[240px] sm:min-h-[270px] bg-gradient-to-b from-amber-50/70 to-teal-50/40 rounded-2xl border border-amber-100 p-3 overflow-hidden">
+            <!-- يُحقن المشهد أو الإشارة أو لغز برايل هنا -->
+          </div>
+
+          <p id="visual-helper-note" class="mt-3 text-xs text-slate-600 font-semibold text-center bg-slate-50 py-2 px-3 rounded-xl">
+            تَأَمَّلِ المَشهَدَ جَيِّدًا ثُمَّ اختَرِ التَّصَرُّفَ أَوِ الإِجَابَةَ الصَّحِيحَةَ.
+          </p>
+        </div>
+
+        <!-- لوحة السؤال والاختيارات والتغذية الراجعة -->
+        <div class="lg:col-span-6 bg-white rounded-3xl p-5 sm:p-6 border-2 border-amber-200/80 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-brandAmber-600 bg-brandAmber-100 px-3 py-1 rounded-full">
+              <span>💡</span>
+              <span>السُّؤَالُ وَالتَّفَاعُلُ</span>
+            </div>
+
+            <p id="question-text" class="text-base sm:text-lg font-extrabold text-slate-900 leading-relaxed">
+              نَصُّ السُّؤَالِ يَظهَرُ هُنَا...
+            </p>
+
+            <!-- حاوية الاختيارات أو أزرار برايل -->
+            <div id="interaction-area" class="space-y-2.5 pt-1">
+              <!-- تُحقن الأزرار هنا -->
+            </div>
+          </div>
+
+          <!-- صندوق التغذية الراجعة التربوية وزر التالي -->
+          <div id="feedback-panel" class="hidden rounded-2xl p-4 border-2 space-y-3 anim-pop">
+            <div class="flex items-start gap-2.5">
+              <span id="feedback-icon" class="text-2xl shrink-0">🌟</span>
+              <div>
+                <div id="feedback-heading" class="font-black text-sm sm:text-base">أَحسَنتَ!</div>
+                <p id="feedback-explanation" class="text-xs sm:text-sm leading-relaxed mt-0.5"></p>
+              </div>
+            </div>
+
+            <button id="next-stage-btn" onclick="goToNextStage()" class="w-full py-3 rounded-xl bg-brandTeal-600 hover:bg-brandTeal-700 text-white font-display font-black text-sm sm:text-base shadow-md transition active:scale-95">
+              المَرحَلَةُ التَّالِيَةُ ←
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== شاشة النتائج النهائية وشهادة طليعة الستون ==================== -->
+    <section id="screen-results" class="hidden anim-pop space-y-6">
+      <div class="relative overflow-hidden bg-white rounded-3xl border-4 border-brandTeal-600 shadow-2xl p-6 sm:p-10">
+        <!-- قصاصات احتفالية متحركة -->
+        <div id="confetti-container" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto text-center space-y-5">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandAmber-100 text-brandAmber-600 font-extrabold text-xs sm:text-sm">
+            <span>🏆</span>
+            <span>تَقدِيم: طَلِيعَةُ الستون • اليَومُ العَالَمِيُّ لِلإِعَاقَة</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-4xl font-black text-slate-900">
+            مُبَارَكٌ يَا <span id="final-player-name" class="text-brandTeal-600">سَفِيرَ الوَعيِ</span>!
+          </h2>
+
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+            لَقَد أَنهَيتَ جَمِيعَ المَوَاقِفِ التَّفَاعُلِيَّةِ وَتَحَدِّيَاتِ لُغَةِ الإِشَارَةِ وَطَرِيقَةِ برَايل بِنجَاحٍ، وَأَثبَتَّ أَنَّ الاحتِرَامَ وَالإِتَاحَةَ يَصنَعَانِ مُجتَمَعًا يَتَّسِعُ لِلجَمِيعِ.
+          </p>
+
+          <!-- بطاقة النتيجة واللقب -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-2">
+            <div class="bg-brandTeal-50 border border-brandTeal-500/25 rounded-2xl p-4">
+              <div class="text-xs font-bold text-brandTeal-800">مَجمُوعُ النِّقَاطِ</div>
+              <div id="final-score" class="text-3xl font-black text-brandTeal-700 mt-1">800</div>
+            </div>
+            <div class="bg-brandAmber-100/70 border border-brandAmber-400/40 rounded-2xl p-4">
+              <div class="text-xs font-bold text-brandAmber-600">اللَّقَبُ المُكتَسَبُ</div>
+              <div id="final-rank-title" class="text-lg sm:text-xl font-black text-slate-900 mt-1.5">سَفِيرُ الوَعيِ وَالدَّمجِ</div>
+            </div>
+            <div class="bg-brandBlue-100/70 border border-brandBlue-600/25 rounded-2xl p-4">
+              <div class="text-xs font-bold text-brandBlue-700">الإِنجَازُ</div>
+              <div class="text-lg sm:text-xl font-black text-slate-900 mt-1.5">٨ / ٨ مَرَاحِلَ</div>
+            </div>
+          </div>
+
+          <!-- بطاقة شهادة تقدير رقمية قابلة للطباعة -->
+          <div class="mt-6 bg-gradient-to-br from-amber-50 via-white to-teal-50 border-2 border-dashed border-brandTeal-600 rounded-3xl p-5 sm:p-7 text-right space-y-3 shadow-inner">
+            <div class="flex items-center justify-between flex-wrap gap-2 border-b border-amber-200 pb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="text-2xl">⚜️</span>
+                <div>
+                  <div class="font-display font-black text-base text-slate-900">شَهَادَةُ تَقدِيرٍ وَمُشَارَكَةٍ</div>
+                  <div class="text-xs font-bold text-brandTeal-700">مُقَدَّمَةٌ مِن: طَلِيعَةِ الستون</div>
+                </div>
+              </div>
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-brandTeal-600 text-white">
+                اليَومُ العَالَمِيُّ لِلأَشخَاصِ ذَوِي الإِعَاقَةِ
+              </span>
+            </div>
+
+            <p class="text-sm text-slate-700 leading-relaxed">
+              تَمنَحُ <strong>طَلِيعَةُ الستون </strong> هَذِهِ الشَّهَادَةَ لِـ <strong id="cert-holder-name" class="text-brandBlue-700">سَفِيرِ الوَعيِ وَالدَّمجِ</strong> تَقدِيرًا لِتَفَاعُلِهِ الإِيجَابِيِّ وَتَعَلُّمِهِ أَسَاسِيَّاتِ لُغَةِ الإِشَارَةِ وَآدَابِ التَّعَامُلِ الدَّامِجِ مَعَ الأَشخَاصِ ذَوِي الإِعَاقَةِ.
+            </p>
+          </div>
+
+          <!-- أزرار الختام -->
+          <div class="pt-3 flex flex-wrap items-center justify-center gap-3">
+            <button onclick="window.print()" class="px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition active:scale-95 flex items-center gap-2">
+              <span>🖨️</span>
+              <span> </span>
+            </button>
+            <button onclick="restartGame()" class="px-5 py-3 rounded-2xl bg-brandAmber-500 hover:bg-brandAmber-600 text-white font-extrabold text-sm transition active:scale-95 flex items-center gap-2">
+              <span>🔄</span>
+              <span>إِعَادَةُ اللَّعِبِ مِن جَدِيدٍ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- تذييل الصفحة -->
+  <footer class="bg-white border-t border-amber-200/80 py-4 px-4 mt-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-600">
+      <div class="font-extrabold text-slate-800 flex items-center gap-2">
+        <span>⚜️</span>
+        <span>تَقدِيم: طَلِيعَةُ الستون  — القائدة الكشفية : أ/ رانية جمبي</span>
+      </div>
+      <div>مَعًا نَبنِي مُجتَمَعًا صَدِيقًا وَدَامِجًا لِلجَمِيعِ</div>
+    </div>
+  </footer>
+
+  <!-- ==================== البرمجة التفاعلية للمراحل الثمان ==================== -->
+  <script>
+    /* -------------------------------------------------------------------------
+       ١. نظام المؤثرات الصوتية اللطيفة (Web Audio API)
+       ------------------------------------------------------------------------- */
+    let soundEnabled = true;
+    let audioContext = null;
+
+    function getAudioCtx() {
+      if (!soundEnabled) return null;
+      if (!audioContext) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioContext = new Ctx();
+      }
+      if (audioContext && audioContext.state === 'suspended') {
+        audioContext.resume().catch(() => {});
+      }
+      return audioContext;
+    }
+
+    function playSound(kind) {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (kind === 'tap') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(640, now + 0.06);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        } else if (kind === 'correct') {
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.08);
+            gain.gain.setValueAtTime(0.09, now + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.22);
+          });
+        } else if (kind === 'wrong') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(310, now);
+          osc.frequency.exponentialRampToValueAtTime(240, now + 0.16);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        } else if (kind === 'fanfare') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.1);
+            gain.gain.setValueAtTime(0.1, now + i * 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.1);
+            osc.stop(now + i * 0.1 + 0.35);
+          });
+        }
+      } catch (e) {
+        // تجاهل في حال عدم دعم الصوت
+      }
+    }
+
+    function toggleAudio() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) {
+        playSound('tap');
+        showToast('🔊', 'تَمَّ تَفعِيلُ الصَّوتِ.');
+      } else {
+        showToast('🔇', 'تَمَّ كَتمُ الصَّوتِ.');
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(emoji, msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-emoji').textContent = emoji;
+      document.getElementById('toast-msg').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => box.classList.add('hidden'), 3000);
+    }
+
+    /* -------------------------------------------------------------------------
+       ٢. تعريف المراحل الثمان (مواقف حياتية + لغة إشارة + برايل)
+       ------------------------------------------------------------------------- */
+    const stagesData = [
+      // المرحلة 1: موقف الكرسي المتحرك والمنحدر
+      {
+        id: 1,
+        type: 'mcq',
+        category: 'مَوقِفٌ حَيَاتِيٌّ • الكُرسِيُّ المُتَحَرِّكُ',
+        title: 'سَامِي عِندَ مَدخَلِ المَقهَى وَالمُنحَدَرِ',
+        caption: 'مَشهَدٌ تَفَاعُلِيٌّ: سَامِي يَقتَرِبُ مِنَ المُنحَدَرِ',
+        helper: 'لَاحِظِ الصَّنَادِيقَ الَّتِي تَسُدُّ مَسَارَ المُنحَدَرِ أَمَامَ سَامِي.',
+        question: 'وَصَلَ سَامِي بِكُرسِيِّهِ المُتَحَرِّكِ إِلَى مَدخَلِ المَقهَى فَوَجَدَ صَنَادِيقَ تَسُدُّ المُنحَدَرَ (Ramp). مَا هُوَ التَّصَرُّفُ الصَّحِيحُ وَالمُحْتَرَمُ؟',
+        options: [
+          {
+            text: 'أُبعِدُ الصَّنَادِيقَ عَنِ المُنحَدَرِ فَوْرًا، وَأَسأَلُ سَامِي بِابتِسَامَةٍ: «هَل تَحتَاجُ أَيَّ مُسَاعَدَةٍ؟» قَبلَ لَمسِ كُرسِيِّهِ.',
+            correct: true
+          },
+          {
+            text: 'أُمسِكُ كُرسِيَّ سَامِي فَجأَةً وَأَدفَعُهُ فَوْقَ الدَّرَجِ دُونَ أَن أَستَأذِنَهُ.',
+            correct: false
+          },
+          {
+            text: 'أَتَجَاهَلُ الأَمرَ وَأَترُكُ المُنحَدَرَ مُغلَقًا لِأَنَّهُ لَيسَ مَكَانِي.',
+            correct: false
+          }
+        ],
+        explanation: 'إِزَالَةُ العَوَائِقِ عَنِ المُنحَدَرَاتِ حَقٌّ أَسَاسِيٌّ لِلإِتَاحَةِ، وَالاستِئذَانُ قَبلَ المُسَاعَدَةِ يَحفَظُ استِقلَالِيَّةَ الشَّخصِ وَخُصُوصِيَّتَهُ.',
+        renderVisual: () => `
+          <svg viewBox="0 0 380 220" class="w-full h-auto anim-scene-enter" aria-label="سامي يقترب من منحدر مسدود بصناديق">
+            <!-- خلفية مبنى المقهى -->
+            <rect x="18" y="25" width="135" height="145" rx="12" fill="#e2e8f0"/>
+            <rect x="34" y="42" width="103" height="24" rx="6" fill="#0d9488"/>
+            <text x="85" y="58" text-anchor="middle" fill="white" font-size="11" font-weight="800" font-family="Tajawal">مَقهَى الوَاحَةِ</text>
+            <!-- باب المقهى -->
+            <rect x="62" y="82" width="46" height="88" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+            <!-- الرصيف والمنحدر -->
+            <rect x="10" y="170" width="360" height="24" rx="8" fill="#cbd5e1"/>
+            <polygon points="153,170 218,170 153,144" fill="#94a3b8"/>
+            <text x="172" y="166" fill="#1e293b" font-size="9" font-weight="800">مُنحَدَرٌ</text>
+
+            <!-- صناديق تسد المنحدر -->
+            <g>
+              <rect x="174" y="138" width="32" height="32" rx="5" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+              <rect x="180" y="112" width="24" height="26" rx="4" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+              <text x="192" y="104" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="900">⚠️ عَائِقٌ</text>
+            </g>
+
+            <!-- سامي على الكرسي المتحرك (شخصية رمزية بدون ملامح) -->
+            <g transform="translate(252, 57)">
+              <circle cx="46" cy="24" r="14" fill="#1e293b"/>
+              <path d="M34 18C36 10 56 10 58 18" fill="#0f172a"/>
+              <path d="M34 42H58L62 76H30L34 42Z" fill="#2563eb"/>
+              <path d="M32 50L14 62" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+              <path d="M34 76H14L10 100" stroke="#0f172a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <!-- عجلات الكرسي -->
+              <circle cx="48" cy="92" r="21" fill="none" stroke="#1e293b" stroke-width="5"/>
+              <circle cx="48" cy="92" r="7" fill="#f59e0b"/>
+              <circle cx="14" cy="106" r="7" fill="#1e293b"/>
+            </g>
+          </svg>
+        `
+      },
+
+      // المرحلة 2: تحدي لغة الإشارة - التحية
+      {
+        id: 2,
+        type: 'mcq',
+        category: 'تَحَدِّي لُغَةِ الإِشَارَةِ • التَّحِيَّةُ',
+        title: 'مَا مَعنَى هَذِهِ الإِشَارَةِ؟',
+        caption: 'تَحَدِّي لُغَةِ الإِشَارَةِ (١)',
+        helper: 'اُنظُر إِلَى حَرَكَةِ اليَدِ المَفتُوحَةِ المَرفُوعَةِ بِتَرحِيبٍ.',
+        question: 'عِندَمَا نَرفَعُ اليَدَ مَفتُوحَةَ الكَفِّ وَنُحَرِّكُهَا بِلُطفٍ نَحوَ الشَّخصِ، مَا مَعنَى هَذِهِ الإِشَارَةِ الشَّائِعَةِ؟',
+        options: [
+          { text: 'أَهلًا وَسَهلًا (تَحِيَّةٌ وَتَرحِيبٌ)', correct: true },
+          { text: 'تَوَقَّف فَوْرًا وَلا تَتَحَرَّك', correct: false },
+          { text: 'أَنَا أَشعُرُ بِالنُّعَاسِ', correct: false }
+        ],
+        explanation: 'التَّلويحُ بِالكَفِّ المَفتُوحَةِ مَعَ تَعَابِيرِ وَجهٍ مُبتَسِمَةٍ هُوَ بَوَّابَةُ التَّوَاصُلِ الأُولَى لِلتَّرحِيبِ بِالأَصدِقَاءِ الصُّمِّ وَضِعَافِ السَّمعِ.',
+        renderVisual: () => `
+          <svg viewBox="0 0 320 220" class="w-full h-auto" aria-label="رسم توضيحي ليد تلوح بالتحية بلغة الإشارة">
+            <circle cx="160" cy="110" r="82" fill="#ccfbf1" opacity="0.65"/>
+            <!-- خطوط حركة التلويح -->
+            <path d="M92 65C82 78 82 95 90 108" stroke="#0d9488" stroke-width="4" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+            <path d="M228 65C238 78 238 95 230 108" stroke="#0d9488" stroke-width="4" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+
+            <!-- رسم تشريحي مبسط لليد المرفوعة -->
+            <g class="anim-wave">
+              <!-- المعصم -->
+              <rect x="142" y="138" width="36" height="44" rx="14" fill="#fbbf24"/>
+              <!-- كف اليد -->
+              <rect x="130" y="92" width="60" height="56" rx="22" fill="#fde68a" stroke="#d97706" stroke-width="2.5"/>
+              <!-- الأصابع الخمسة -->
+              <rect x="114" y="102" width="22" height="12" rx="6" transform="rotate(-28 114 102)" fill="#fde68a" stroke="#d97706" stroke-width="2.2"/>
+              <rect x="132" y="54" width="12" height="44" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="2.2"/>
+              <rect x="147" y="48" width="12" height="48" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="2.2"/>
+              <rect x="162" y="52" width="12" height="45" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="2.2"/>
+              <rect x="177" y="62" width="11" height="38" rx="5.5" fill="#fde68a" stroke="#d97706" stroke-width="2.2"/>
+            </g>
+            <text x="160" y="204" text-anchor="middle" fill="#0f766e" font-size="13" font-weight="900" font-family="Tajawal">إِشَارَةُ التَّوَاصُلِ الأُولَى</text>
+          </svg>
+        `
+      },
+
+      // المرحلة 3: موقف الكفيف والعصا البيضاء
+      {
+        id: 3,
+        type: 'mcq',
+        category: 'مَوقِفٌ حَيَاتِيٌّ • العَصَا البَيضَاءُ',
+        title: 'مُسَاعَدَةُ نُورَةَ عِندَ مَمَرِّ المُشَاةِ',
+        caption: 'مَشهَدٌ تَفَاعُلِيٌّ: نُورَةُ تَستَخدِمُ العَصَا البَيضَاءَ',
+        helper: 'تَذَكَّر آدَابَ مُرَافَقَةِ الشَّخصِ الكَفِيفِ بِاحتِرَامٍ وَأَمَانٍ.',
+        question: 'تَقِفُ نُورَةُ (كَفِيفَةٌ تَستَخدِمُ العَصَا البَيضَاءَ) عِندَ مَمَرِّ المُشَاةِ وَتَرغَبُ فِي العُبُورِ. كَيفَ تُسَاعِدُهَا بِالطَّرِيقَةِ الصَّحِيحَةِ؟',
+        options: [
+          {
+            text: 'أُعَرِّفُهَا بِنَفسِي أَوَّلًا، وَبَعدَ مُوَافَقَتِهَا أَعرِضُ عَلَيهَا ذِرَاعِي لِتُمسِكَ بِهِ وَتَسِيرَ بِنَفسِهَا بِأَمَانٍ.',
+            correct: true
+          },
+          {
+            text: 'أَسحَبُ عَصَاهَا البَيضَاءَ مِن يَدِهَا أَو أَدفَعُهَا مِن ظَهرِهَا لِتَمشِيَ بِسُرعَةٍ.',
+            correct: false
+          },
+          {
+            text: 'أَصرُخُ مِن بَعِيدٍ: «امشِي هُنَاكَ!» دُونَ تَحدِيدِ الاتِّجَاهِ.',
+            correct: false
+          }
+        ],
+        explanation: 'عَرضُ الذِّرَاعِ (أَوِ الكَتِفِ) يَجعَلُ الشَّخصَ الكَفِيفَ يَشعُرُ بِحَرَكَةِ المُرافِقِ بِسَلَاسَةٍ دُونَ فَقدِ التَّوَازُنِ، وَلا نَلمِسُ العَصَا البَيضَاءَ أَبَدًا لِأَنَّهَا عَينُهُ الَّتِي يَستَكشِفُ بِهَا الطَّرِيقَ.',
+        renderVisual: () => `
+          <svg viewBox="0 0 380 220" class="w-full h-auto anim-scene-enter" aria-label="نورة تقف بعصاها البيضاء عند ممر المشاة">
+            <!-- خلفية الشارع والممر -->
+            <rect x="12" y="155" width="356" height="42" rx="10" fill="#334155"/>
+            <!-- خطوط ممر المشاة -->
+            <rect x="40" y="168" width="42" height="14" rx="4" fill="#f8fafc"/>
+            <rect x="102" y="168" width="42" height="14" rx="4" fill="#f8fafc"/>
+            <rect x="164" y="168" width="42" height="14" rx="4" fill="#f8fafc"/>
+            <rect x="226" y="168" width="42" height="14" rx="4" fill="#f8fafc"/>
+            <!-- الرصيف -->
+            <rect x="275" y="142" width="93" height="22" rx="6" fill="#cbd5e1"/>
+
+            <!-- إشارة عبور المشاة -->
+            <rect x="332" y="42" width="8" height="100" fill="#475569"/>
+            <rect x="320" y="26" width="32" height="44" rx="8" fill="#1e293b"/>
+            <circle cx="336" cy="40" r="7" fill="#ef4444"/>
+            <circle cx="336" cy="57" r="7" fill="#22c55e"/>
+
+            <!-- نورة (شخصية رمزية بحجاب وعصا بيضاء) -->
+            <g transform="translate(262, 34)">
+              <path d="M22 24C22 9 46 9 46 24V44H22V24Z" fill="#2563eb"/>
+              <circle cx="34" cy="24" r="10" fill="#f8fafc"/>
+              <path d="M18 44H50L55 110H13L18 44Z" fill="#0d9488"/>
+              <!-- العصا البيضاء المتحركة بلطف -->
+              <g class="anim-cane">
+                <line x1="20" y1="64" x2="-16" y2="122" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+                <line x1="20" y1="64" x2="-16" y2="122" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="-16" cy="122" r="4" fill="#ef4444"/>
+              </g>
+            </g>
+          </svg>
+        `
+      },
+
+      // المرحلة 4: تحدي لغة الإشارة - شكراً لك
+      {
+        id: 4,
+        type: 'sign_cards',
+        category: 'تَحَدِّي لُغَةِ الإِشَارَةِ • التَّقدِيرُ',
+        title: 'اخْتَرِ الإِشَارَةَ الَّتِي تَعنِي: «شُكرًا لَكَ»',
+        caption: 'تَحَدِّي بِطَاقَاتِ لُغَةِ الإِشَارَةِ (٢)',
+        helper: 'اِقرَأ وَصفَ كُلِّ إِشَارَةٍ وَرَسمَهَا ثُمَّ اضغَط عَلَى البِطَاقَةِ الصَّحِيحَةِ.',
+        question: 'أَرَادَ طَارِقٌ أَن يَشكُرَ صَدِيقَهُ بِلُغَةِ الإِشَارَةِ. أَيُّ بِطَاقَةٍ تُمَثِّلُ إِشَارَةَ «شُكرًا لَكَ»؟',
+        cards: [
+          {
+            id: 'thanks',
+            label: 'اليَدُ المَفتُوحَةُ تَنطَلِقُ مِنَ الذَّقنِ لِلأَمَامِ',
+            correct: true,
+            svg: `
+              <svg viewBox="0 0 120 110" class="w-24 h-24 mx-auto">
+                <circle cx="60" cy="55" r="44" fill="#fef3c7"/>
+                <g class="anim-forward-sign">
+                  <rect x="44" y="42" width="34" height="24" rx="10" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+                  <path d="M36 54H16M16 54L23 47M16 54L23 61" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </svg>
+            `
+          },
+          {
+            id: 'book',
+            label: 'كَفَّانِ مَفتُوحَتَانِ مَعًا مِثلَ فَتْحِ الكِتَابِ',
+            correct: false,
+            svg: `
+              <svg viewBox="0 0 120 110" class="w-24 h-24 mx-auto">
+                <circle cx="60" cy="55" r="44" fill="#dbeafe"/>
+                <rect x="26" y="40" width="30" height="34" rx="6" fill="#fde68a" stroke="#2563eb" stroke-width="2"/>
+                <rect x="64" y="40" width="30" height="34" rx="6" fill="#fde68a" stroke="#2563eb" stroke-width="2"/>
+              </svg>
+            `
+          },
+          {
+            id: 'sleep',
+            label: 'إِمَالَةُ الرَّأسِ عَلَى الكَفَّينِ المُتَلَاصِقَينِ',
+            correct: false,
+            svg: `
+              <svg viewBox="0 0 120 110" class="w-24 h-24 mx-auto">
+                <circle cx="60" cy="55" r="44" fill="#f1f5f9"/>
+                <circle cx="56" cy="46" r="14" fill="#64748b"/>
+                <rect x="64" y="48" width="18" height="26" rx="8" fill="#fde68a" stroke="#475569" stroke-width="2"/>
+              </svg>
+            `
+          }
+        ],
+        explanation: 'تُؤَدَّى إِشَارَةُ «شُكرًا» بِوَضعِ أَطرَافِ أَصَابِعِ اليَدِ المَفتُوحَةِ قُربَ الذَّقنِ أَوِ الفَمِ ثُمَّ تَحرِيكِهَا لِلأَمَامِ بِاتِّجَاهِ الشَّخصِ المُخَاطَبِ.',
+        renderVisual: () => `
+          <div class="text-center space-y-2 p-4">
+            <div class="text-4xl"></div>
+            <div class="font-display font-black text-xl text-brandTeal-800">الكَلِمَةُ المَطلُوبَةُ:</div>
+            <div class="inline-block px-6 py-2.5 rounded-2xl bg-brandAmber-100 border-2 border-brandAmber-400 font-display font-black text-2xl text-slate-900">
+              « شُكرًا لَكَ »
+            </div>
+            <p class="text-xs text-slate-600 pt-1">اِختَرِ البِطَاقَةَ المُطَابِقَةَ مِنَ القَائِمَةِ المُقَابِلَةِ.</p>
+          </div>
+        `
+      },
+
+      // المرحلة 5: موقف ضعاف السمع والتواصل
+      {
+        id: 5,
+        type: 'mcq',
+        category: 'مَوقِفٌ حَيَاتِيٌّ • ضِعَافُ السَّمعِ',
+        title: 'التَّحَدُّثُ مَعَ طَارِقٍ فِي الغُرفَةِ',
+        caption: 'مَشهَدٌ تَفَاعُلِيٌّ: التَّوَاصُلُ البَصَرِيُّ الوَاضِحُ',
+        helper: 'طَارِقٌ يَرتَدِي مَعِينًا سَمعِيًّا وَيَعتَمِدُ عَلَى قِرَاءَةِ الشِّفَاهِ وَتَعَابِيرِ الوَجهِ.',
+        question: 'تَتَحَدَّثُ مَعَ طَارِقٍ (ضَعِيفُ سَمعٍ يَرتَدِي مُعِينًا سَمعِيًّا). مَا أَفضَلُ طَرِيقَةٍ لِيَفهَمَكَ بِوُضُوحٍ وَرَاحَةٍ؟',
+        options: [
+          {
+            text: 'أَقِفُ أَمَامَهُ مُبَاشَرَةً فِي إِضَاءَةٍ جَيِّدَةٍ، وَأَتَحَدَّثُ بِنَبرَةٍ طَبِيعِيَّةٍ وَاضِحَةٍ دُونَ أَن أُغَطِّيَ فَمِي.',
+            correct: true
+          },
+          {
+            text: 'أَصرُخُ بِصَوتٍ عَالٍ جِدًّا فِي أُذُنِهِ أَو أَتَكَلَّمُ وَأَنَا أُدِيرُ ظَهرِي لَهُ.',
+            correct: false
+          },
+          {
+            text: 'أَتَكَلَّمُ بِسُرعَةٍ كَبِيرَةٍ جِدًّا حَتَّى أَنتَهِيَ مِنَ الحَدِيثِ.',
+            correct: false
+          }
+        ],
+        explanation: 'الصُّرَاخُ يُشَوِّهُ الصَّوتَ فِي السَّمَّاعَةِ الطِّبِّيَّةِ، بَينَمَا الوُقُوفُ مُقَابِلَ الشَّخصِ فِي إِضَاءَةٍ وَاضِحَةٍ يُسَاعِدُهُ عَلَى قِرَاءَةِ الشِّفَاهِ وَفَهمِ تَعَابِيرِ الوَجهِ.',
+        renderVisual: () => `
+          <svg viewBox="0 0 380 220" class="w-full h-auto anim-scene-enter" aria-label="صديقان يتحدثان وجها لوجه في إضاءة واضحة">
+            <!-- مصباح إضاءة دافئة -->
+            <line x1="190" y1="8" x2="190" y2="38" stroke="#64748b" stroke-width="4"/>
+            <path d="M168 38H212L204 54H176L168 38Z" fill="#f59e0b"/>
+            <polygon points="176,54 204,54 245,165 135,165" fill="#fef3c7" opacity="0.55"/>
+
+            <!-- أرضية الغرفة -->
+            <rect x="20" y="168" width="340" height="20" rx="8" fill="#cbd5e1"/>
+
+            <!-- طارق (يرتدي معيناً سمعياً) -->
+            <g transform="translate(88, 52)">
+              <circle cx="42" cy="24" r="15" fill="#1e293b"/>
+              <!-- المعين السمعي -->
+              <circle cx="57" cy="25" r="4.5" fill="#f59e0b"/>
+              <path d="M24 44H60L64 116H20L24 44Z" fill="#0d9488"/>
+              <text x="42" y="132" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="800">طَارِق</text>
+            </g>
+
+            <!-- الصديق يقف مواجهًا له -->
+            <g transform="translate(215, 52)">
+              <circle cx="42" cy="24" r="15" fill="#334155"/>
+              <path d="M24 44H60L64 116H20L24 44Z" fill="#2563eb"/>
+              <text x="42" y="132" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="800">الصَّدِيق</text>
+            </g>
+
+            <!-- خط تواصل بصري مباشر -->
+            <line x1="148" y1="76" x2="238" y2="76" stroke="#0d9488" stroke-width="3" stroke-dasharray="6 5"/>
+            <text x="193" y="68" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="900">تَوَاصُلٌ بَصَرِيٌّ مُبَاشِرٌ</text>
+          </svg>
+        `
+      },
+
+      // المرحلة 6: لغز طريقة برايل التفاعلي
+      {
+        id: 6,
+        type: 'braille',
+        category: 'لُغزُ الحَوَاسِّ • طَرِيقَةُ برَايل',
+        title: 'اكتَشِفِ الحَرفَ الأَوَّلَ مِن كَلِمَةِ «أَمَل» بِطَرِيقَةِ برَايل',
+        caption: 'خَلِيَّةُ برَايل التَّفَاعُلِيَّةُ (٦ نِقَاطٍ)',
+        helper: 'اِضغَط عَلَى النُّقطَةِ رَقم (١) فِي أَعلَى اليَمِينِ لِتَشكِيلِ حَرفِ الأَلِفِ (أ).',
+        question: 'فِي طَرِيقَةِ برَايل لِلقِرَاءَةِ بِاللَّمسِ، يُمَثَّلُ حَرفُ الأَلِفِ (أ) بِإِبرَازِ نُقطَةٍ وَاحِدَةٍ فَقَط هِيَ النُّقطَةُ رَقم (1). اِضغَط عَلَيهَا فِي الخَلِيَّةِ ثُمَّ تَحَقَّق مِن إِجَابَتِكَ!',
+        targetDots: [1],
+        explanation: 'تَعتَمِدُ طَرِيقَةُ برَايل عَلَى خَلِيَّةٍ مِن ٦ نِقَاطٍ بَارِزَةٍ يَقرَؤُهَا الكَفِيفُ بِأَنَامِلِهِ؛ وَالنُّقطَةُ الأُولَى (1) تُمَثِّلُ حَرفَ الأَلِفِ (أ) فِي اللُّغَةِ العَرَبِيَّةِ وَالعَالَمِيَّةِ!',
+        renderVisual: () => renderBrailleWidget()
+      },
+
+      // المرحلة 7: تحدي لغة الإشارة - ممتاز / عمل رائع
+      {
+        id: 7,
+        type: 'mcq',
+        category: 'تَحَدِّي لُغَةِ الإِشَارَةِ • التَّشجِيعُ',
+        title: 'إِشَارَةُ التَّشجِيعِ وَالإِتقَانِ',
+        caption: 'تَحَدِّي لُغَةِ الإِشَارَةِ (٣)',
+        helper: 'تَأَمَّلِ اليَدَ المَضمُومَةَ مَعَ رَفعِ الإِبهَامِ لِلأَعلَى.',
+        question: 'عِندَمَا نَرفَعُ الإِبهَامَ لِلأَعلَى بِابتِسَامَةٍ لِصَدِيقٍ أَنجَزَ مَهمَّتَهُ، مَا الرِّسَالَةُ الَّتِي نُوصِلُهَا لَهُ؟',
+        options: [
+          { text: 'مُمتَازٌ / أَحسَنتَ / عَمَلٌ رَائِعٌ (تَشجِيعٌ وَمُوَافَقَةٌ)', correct: true },
+          { text: 'أَنَا غَاضِبٌ مِنكَ', correct: false },
+          { text: 'اِنتَظِر فِي الخَارِجِ', correct: false }
+        ],
+        explanation: 'رَفعُ الإِبهَامِ لِلأَعلَى إِشَارَةٌ بَصَرِيَّةٌ عَالَمِيَّةٌ وَسَرِيعَةٌ تَمنَحُ الصَّدِيقَ دَعمًا وَتَشجِيعًا فَوْرِيًّا دُونَ حَاجَةٍ لِلكَلَامِ.',
+        renderVisual: () => `
+          <svg viewBox="0 0 320 220" class="w-full h-auto" aria-label="رسم يد ترفع الإبهام للتشجيع">
+            <circle cx="160" cy="110" r="80" fill="#fef3c7" opacity="0.8"/>
+            <!-- نجوم تشجيعية -->
+            <text x="92" y="74" font-size="22">✨</text>
+            <text x="206" y="74" font-size="22">🌟</text>
+
+            <g class="anim-wave">
+              <!-- الإبهام المرفوع -->
+              <rect x="148" y="48" width="22" height="52" rx="11" fill="#fde68a" stroke="#d97706" stroke-width="2.5"/>
+              <!-- قبضة اليد -->
+              <rect x="128" y="92" width="64" height="54" rx="20" fill="#fde68a" stroke="#d97706" stroke-width="2.5"/>
+              <!-- خطوط الأصابع المطوية -->
+              <line x1="134" y1="106" x2="174" y2="106" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="134" y1="120" x2="174" y2="120" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="134" y1="133" x2="170" y2="133" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <text x="160" y="198" text-anchor="middle" fill="#b45309" font-size="13" font-weight="900" font-family="Tajawal">إِشَارَةُ التَّشجِيعِ الإِيجَابِيِّ</text>
+          </svg>
+        `
+      },
+
+      // المرحلة 8: موقف الدمج في الألعاب والأنشطة
+      {
+        id: 8,
+        type: 'mcq',
+        category: 'مَوقِفٌ حَيَاتِيٌّ • الدَّمجُ فِي اللُّعبِ',
+        title: 'يَاسِرُ وَمُبَارَاةُ الأَصدِقَاءِ فِي الحَدِيقَةِ',
+        caption: 'مَشهَدٌ تَفَاعُلِيٌّ: اللُّعبُ الجَمَاعِيُّ الدَّامِجُ',
+        helper: 'فَكِّر كَيفَ نَجعَلُ اللُّعبَةَ مُمتِعَةً لِلجَمِيعِ دُونَ استِثنَاءٍ.',
+        question: 'اِجتَمَعَ الأَصدِقَاءُ فِي الحَدِيقَةِ لِلَّعِبِ، وَحَضَرَ يَاسِرُ بِكُرسِيِّهِ المُتَحَرِّكِ. مَا هُوَ التَّصَرُّفُ الَّذِي يُحَقِّقُ الدَّمجَ الحَقِيقِيَّ؟',
+        options: [
+          {
+            text: 'نُعَدِّلُ قَوَاعِدَ اللُّعبَةِ أَو نَختَارُ لُعبَةً تَمْرِيرٍ وَتَصوِيبٍ فِي مَكَانٍ مُستَوٍ لِيَكونَ يَاسِرُ لَاعِبًا أَسَاسِيًّا مَعَنَا.',
+            correct: true
+          },
+          {
+            text: 'نَطلُبُ مِنهُ الجُلُوسَ بَعِيدًا لِلمُشَاهَدَةِ فَقَط حَتَّى لا نُغَيِّرَ طَرِيقَةَ لَعِبِنَا.',
+            correct: false
+          },
+          {
+            text: 'نُنهِي اللُّعبَةَ فَوْرًا وَنُغَادِرُ الحَدِيقَةَ.',
+            correct: false
+          }
+        ],
+        explanation: 'الدَّمجُ الحَقِيقِيُّ يَعنِي تَكيِيفَ الأَنشِطَةِ وَالأَلعَابِ لِتَكونَ شَامِلَةً؛ فَيَاسِرُ لَيسَ مُتَفَرِّجًا بَل شَرِيكٌ وَصَدِيقٌ فِي الفَرِيقِ!',
+        renderVisual: () => `
+          <svg viewBox="0 0 380 220" class="w-full h-auto anim-scene-enter" aria-label="أصدقاء يلعبون معا في الحديقة مع ياسر">
+            <!-- عشب الحديقة -->
+            <rect x="12" y="160" width="356" height="36" rx="12" fill="#86efac"/>
+            <!-- شجرة لطيفة -->
+            <rect x="36" y="96" width="14" height="64" rx="5" fill="#92400e"/>
+            <circle cx="43" cy="82" r="28" fill="#16a34a"/>
+
+            <!-- ياسر على الكرسي المتحرك يشارك في التمرير -->
+            <g transform="translate(88, 52)">
+              <circle cx="38" cy="22" r="13" fill="#1e293b"/>
+              <path d="M26 40H50L54 72H22L26 40Z" fill="#0d9488"/>
+              <path d="M48 48L72 42" stroke="#0d9488" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="38" cy="88" r="20" fill="none" stroke="#1e293b" stroke-width="4.5"/>
+              <circle cx="38" cy="88" r="6" fill="#f59e0b"/>
+              <circle cx="64" cy="102" r="6" fill="#1e293b"/>
+            </g>
+
+            <!-- الكرة في المنتصف -->
+            <circle cx="195" cy="86" r="14" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/>
+            <path d="M168 92Q195 72 222 92" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="4 4" fill="none"/>
+
+            <!-- صديقان يلعبان معه -->
+            <g transform="translate(238, 46)">
+              <circle cx="34" cy="22" r="13" fill="#334155"/>
+              <path d="M20 40H48L52 86H16L20 40Z" fill="#2563eb"/>
+              <rect x="22" y="86" width="9" height="28" rx="4" fill="#1e293b"/>
+              <rect x="37" y="86" width="9" height="28" rx="4" fill="#1e293b"/>
+              <path d="M20 48L2 42" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+            </g>
+          </svg>
+        `
+      }
+    ];
+
+    /* -------------------------------------------------------------------------
+       ٣. حالة اللعبة وتنفيذ التفاعلات
+       ------------------------------------------------------------------------- */
+    let currentStageIdx = 0;
+    let totalScore = 0;
+    let stageSolved = false;
+    let selectedBrailleDots = new Set();
+    let playerName = 'سَفِيرُ الوَعيِ وَالدَّمجِ';
+
+    function startGame() {
+      playSound('tap');
+      const inputVal = (document.getElementById('player-name-input').value || '').trim();
+      playerName = inputVal || 'سَفِيرُ الوَعيِ وَالدَّمجِ';
+
+      currentStageIdx = 0;
+      totalScore = 0;
+      stageSolved = false;
+      selectedBrailleDots.clear();
+
+      document.getElementById('screen-welcome').classList.add('hidden');
+      document.getElementById('screen-results').classList.add('hidden');
+      document.getElementById('screen-game').classList.remove('hidden');
+
+      renderCurrentStage();
+    }
+
+    function restartGame() {
+      playSound('tap');
+      document.getElementById('screen-results').classList.add('hidden');
+      document.getElementById('screen-game').classList.add('hidden');
+      document.getElementById('screen-welcome').classList.remove('hidden');
+      document.getElementById('header-progress-bar').style.width = '0%';
+      document.getElementById('header-stage-label').textContent = 'البِدَايَة';
+    }
+
+    function updateTopProgress() {
+      const stageNum = currentStageIdx + 1;
+      const pct = Math.round(((currentStageIdx) / stagesData.length) * 100);
+      document.getElementById('header-stage-label').textContent = `${stageNum} / ${stagesData.length}`;
+      document.getElementById('header-progress-bar').style.width = `${pct}%`;
+      document.getElementById('header-score').textContent = totalScore;
+
+      const dotsBar = document.getElementById('stage-dots-bar');
+      dotsBar.innerHTML = stagesData.map((st, idx) => {
+        const isCurrent = idx === currentStageIdx;
+        const isDone = idx < currentStageIdx || (isCurrent && stageSolved);
+        return `<span class="h-2.5 rounded-full transition-all ${
+          isCurrent ? 'w-7 bg-brandTeal-600' : isDone ? 'w-3 bg-brandAmber-500' : 'w-2.5 bg-slate-200'
+        }"></span>`;
+      }).join('');
+    }
+
+    function renderCurrentStage() {
+      const stage = stagesData[currentStageIdx];
+      stageSolved = false;
+      selectedBrailleDots.clear();
+
+      document.getElementById('stage-badge-num').textContent = toArabicDigits(stage.id);
+      document.getElementById('stage-category-tag').textContent = stage.category;
+      document.getElementById('stage-title').textContent = stage.title;
+      document.getElementById('visual-caption-badge').textContent = stage.caption;
+      document.getElementById('visual-helper-note').textContent = stage.helper;
+      document.getElementById('question-text').textContent = stage.question;
+
+      // إخفاء زر إعادة الحركة في المرحلة الأولى فقط حيث المشهد ثابت
+      const replayBtn = document.getElementById('replay-anim-btn');
+      if (stage.id === 1) {
+        replayBtn.classList.add('hidden');
+      } else {
+        replayBtn.classList.remove('hidden');
+      }
+
+      // إخفاء التغذية الراجعة
+      const fbPanel = document.getElementById('feedback-panel');
+      fbPanel.classList.add('hidden');
+
+      // رسم المشهد التفاعلي
+      document.getElementById('visual-stage-container').innerHTML = stage.renderVisual();
+
+      // رسم منطقة التفاعل حسب نوع المرحلة
+      const area = document.getElementById('interaction-area');
+
+      if (stage.type === 'mcq') {
+        area.innerHTML = stage.options.map((opt, idx) => `
+          <button onclick="handleMcqChoice(${idx})" id="opt-btn-${idx}" class="w-full text-right p-4 rounded-2xl border-2 border-slate-200 hover:border-brandTeal-600 bg-amber-50/40 hover:bg-brandTeal-50/70 font-bold text-sm sm:text-base text-slate-800 leading-relaxed transition active:scale-[0.99] flex items-start gap-3">
+            <span class="w-7 h-7 rounded-xl bg-white border border-slate-200 text-xs font-black flex items-center justify-center shrink-0 mt-0.5 text-brandTeal-700">
+              ${['أ', 'ب', 'ج'][idx]}
+            </span>
+            <span>${opt.text}</span>
+          </button>
+        `).join('');
+      } else if (stage.type === 'sign_cards') {
+        area.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${stage.cards.map((card, idx) => `
+              <button onclick="handleSignCardChoice(${idx})" id="sign-card-${idx}" class="p-3 rounded-2xl border-2 border-slate-200 hover:border-brandBlue-600 bg-white hover:bg-brandBlue-100/30 text-center transition active:scale-95 flex flex-col items-center justify-between gap-2">
+                ${card.svg}
+                <span class="text-xs font-extrabold text-slate-800 leading-snug">${card.label}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (stage.type === 'braille') {
+        area.innerHTML = `
+          <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 space-y-3">
+            <div class="text-xs font-extrabold text-slate-700">
+              تَلمِيحُ برَايل: النُّقطَةُ (١) فِي أَعلَى اليَمِينِ هِيَ حَرفُ (أ). اِضغَط عَلَيهَا فِي الشَّبَكَةِ المُجَاوِرَةِ ثُمَّ اِضغَط عَلَى زِرِّ التَّحَقُّقِ:
+            </div>
+            <button onclick="verifyBraillePuzzle()" class="w-full py-3 rounded-xl bg-brandBlue-600 hover:bg-brandBlue-700 text-white font-display font-black text-sm shadow-sm transition active:scale-95">
+              ✓ تَحَقَّق مِن تَشكِيلِ الحَرفِ
+            </button>
+          </div>
+        `;
+      }
+
+      updateTopProgress();
+    }
+
+    function replayVisualAnimation() {
+      playSound('tap');
+      const stage = stagesData[currentStageIdx];
+      const container = document.getElementById('visual-stage-container');
+      container.innerHTML = '';
+      requestAnimationFrame(() => {
+        container.innerHTML = stage.renderVisual();
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       ٤. معالجة إجابات المراحل المختلفة
+       ------------------------------------------------------------------------- */
+    function handleMcqChoice(optionIdx) {
+      if (stageSolved) return;
+      const stage = stagesData[currentStageIdx];
+      const chosen = stage.options[optionIdx];
+      const btn = document.getElementById(`opt-btn-${optionIdx}`);
+
+      if (chosen.correct) {
+        stageSolved = true;
+        totalScore += 100;
+        playSound('correct');
+        btn.classList.remove('border-slate-200', 'bg-amber-50/40');
+        btn.classList.add('border-brandTeal-600', 'bg-brandTeal-100/80', 'text-brandTeal-900');
+        showStageFeedback(true, stage.explanation);
+        updateTopProgress();
+      } else {
+        playSound('wrong');
+        btn.classList.remove('border-slate-200');
+        btn.classList.add('border-red-400', 'bg-red-50');
+        showToast('💡', 'حَاوِل مَرَّةً أُخرَى! فَكِّر فِي الخِيَارِ الأَكثَرِ احتِرَامًا وَإِتَاحَةً.');
+      }
+    }
+
+    function handleSignCardChoice(cardIdx) {
+      if (stageSolved) return;
+      const stage = stagesData[currentStageIdx];
+      const card = stage.cards[cardIdx];
+      const cardEl = document.getElementById(`sign-card-${cardIdx}`);
+
+      if (card.correct) {
+        stageSolved = true;
+        totalScore += 100;
+        playSound('correct');
+        cardEl.classList.remove('border-slate-200');
+        cardEl.classList.add('border-brandTeal-600', 'bg-brandTeal-100/70', 'ring-2', 'ring-brandTeal-500/30');
+        showStageFeedback(true, stage.explanation);
+        updateTopProgress();
+      } else {
+        playSound('wrong');
+        cardEl.classList.remove('border-slate-200');
+        cardEl.classList.add('border-red-400', 'bg-red-50');
+        showToast('', 'لَيسَت هَذِهِ الإِشَارَةَ، اُنظُر إِلَى حَرَكَةِ اليَدِ المُنطَلِقَةِ مِنَ الذَّقنِ لِلأَمَامِ.');
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       ٥. أداة خلية برايل التفاعلية (المرحلة 6)
+       ------------------------------------------------------------------------- */
+    function renderBrailleWidget() {
+      // ترقيم خلية برايل القياسي: العمود الأيمن 1,2,3 والعمود الأيسر 4,5,6 (في العرض العربي)
+      const rows = [
+        [1, 4],
+        [2, 5],
+        [3, 6]
+      ];
+      return `
+        <div class="flex flex-col items-center gap-3">
+          <div class="bg-slate-900 text-white px-6 py-5 rounded-3xl shadow-lg border-4 border-brandAmber-400">
+            <div class="text-[11px] font-bold text-amber-300 text-center mb-3">خَلِيَّةُ برَايل (اِضغَط لِإِبرَازِ النُّقطَةِ)</div>
+            <div class="grid grid-cols-2 gap-x-8 gap-y-4">
+              ${rows.flat().map((dotNum) => {
+                const active = selectedBrailleDots.has(dotNum);
+                return `
+                  <button type="button" onclick="toggleBrailleDot(${dotNum})" class="w-12 h-12 rounded-full font-black text-sm transition flex items-center justify-center ${
+                    active
+                      ? 'bg-brandAmber-400 text-slate-950 scale-110 shadow-md shadow-amber-400/50 ring-4 ring-white/40'
+                      : 'bg-slate-700 hover:bg-slate-600 text-slate-300 border border-slate-500'
+                  }">
+                    ${toArabicDigits(dotNum)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+          <span class="text-xs font-extrabold text-brandTeal-800">
+            النِّقَاطُ البَارِزَةُ حَالِيًّا: ${
+              selectedBrailleDots.size === 0
+                ? 'لَا يُوجَدُ'
+                : Array.from(selectedBrailleDots).sort().map(toArabicDigits).join(' ، ')
+            }
+          </span>
+        </div>
+      `;
+    }
+
+    function toggleBrailleDot(dotNum) {
+      if (stageSolved) return;
+      playSound('tap');
+      if (selectedBrailleDots.has(dotNum)) {
+        selectedBrailleDots.delete(dotNum);
+      } else {
+        selectedBrailleDots.add(dotNum);
+      }
+      document.getElementById('visual-stage-container').innerHTML = renderBrailleWidget();
+    }
+
+    function verifyBraillePuzzle() {
+      if (stageSolved) return;
+      const stage = stagesData[currentStageIdx];
+      const chosen = Array.from(selectedBrailleDots).sort();
+      const target = stage.targetDots;
+
+      const isMatch = chosen.length === target.length && chosen.every((v, i) => v === target[i]);
+
+      if (isMatch) {
+        stageSolved = true;
+        totalScore += 100;
+        playSound('correct');
+        showStageFeedback(true, stage.explanation);
+        updateTopProgress();
+      } else {
+        playSound('wrong');
+        showToast('⠿', 'حَرفُ الأَلِفِ (أ) يَحتَاجُ إِلَى إِبرَازِ النُّقطَةِ رَقم (١) فَقَط. جَرِّب مَرَّةً أُخرَى!');
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       ٦. التغذية الراجعة والانتقال للمرحلة التالية والنتائج
+       ------------------------------------------------------------------------- */
+    function showStageFeedback(isSuccess, text) {
+      const panel = document.getElementById('feedback-panel');
+      const icon = document.getElementById('feedback-icon');
+      const heading = document.getElementById('feedback-heading');
+      const exp = document.getElementById('feedback-explanation');
+      const nextBtn = document.getElementById('next-stage-btn');
+
+      panel.classList.remove('hidden', 'bg-red-50', 'border-red-300');
+      panel.classList.add('bg-brandTeal-50', 'border-brandTeal-500/40');
+      icon.textContent = isSuccess ? '🌟' : '💡';
+      heading.textContent = isSuccess ? 'إِجَابَةٌ صَحِيحَةٌ وَمُلْهِمَةٌ! (+100 نُقطَةٍ)' : 'مُحَاوَلَةٌ جَيِّدَةٌ';
+      heading.className = 'font-black text-sm sm:text-base text-brandTeal-900';
+      exp.textContent = text;
+      exp.className = 'text-xs sm:text-sm leading-relaxed mt-0.5 text-slate-700';
+
+      if (currentStageIdx === stagesData.length - 1) {
+        nextBtn.textContent = 'عَرضُ النَّتِيجَةِ وَشَهَادَةِ طَلِيعَةِ الستون 🏆';
+      } else {
+        nextBtn.textContent = 'المَرحَلَةُ التَّالِيَةُ ←';
+      }
+    }
+
+    function goToNextStage() {
+      playSound('tap');
+      if (currentStageIdx < stagesData.length - 1) {
+        currentStageIdx++;
+        renderCurrentStage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showFinalResults();
+      }
+    }
+
+    function showFinalResults() {
+      playSound('fanfare');
+      document.getElementById('screen-game').classList.add('hidden');
+      document.getElementById('screen-results').classList.remove('hidden');
+
+      document.getElementById('header-progress-bar').style.width = '100%';
+      document.getElementById('header-stage-label').textContent = 'مُكتَمِلٌ!';
+      document.getElementById('header-score').textContent = totalScore;
+
+      document.getElementById('final-player-name').textContent = playerName;
+      document.getElementById('cert-holder-name').textContent = playerName;
+      document.getElementById('final-score').textContent = totalScore;
+
+      launchConfetti();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function launchConfetti() {
+      const container = document.getElementById('confetti-container');
+      container.innerHTML = '';
+      const colors = ['#0d9488', '#f59e0b', '#2563eb', '#10b981', '#f43f5e'];
+      for (let i = 0; i < 28; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + '%';
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDelay = (Math.random() * 1.6) + 's';
+        piece.style.animationDuration = (1.9 + Math.random() * 1.2) + 's';
+        container.appendChild(piece);
+      }
+    }
+
+    function toArabicDigits(num) {
+      return String(num).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+    }
+  </script>
+</body>
+</html>
